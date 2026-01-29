@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm Sorry Sister</title>
+    <style>
+        :root {
+            --primary: #ff758c;
+            --secondary: #ff7eb3;
+            --accent: #ffd700;
+            --text: #4a4a4a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            border-top: 8px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        .heart {
+            color: #e74c3c;
+            font-size: 50px;
+            animation: beat 1s infinite;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        p {
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        .message {
+            font-style: italic;
+            background: #fff5f6;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            box-shadow: 0 4px 15px rgba(255, 117, 140, 0.4);
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .hidden-message {
+            display: none;
+            color: #2ecc71;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="heart">❤️</div>
+        <h1>Sorry Di!</h1>
+        <p>I know I was wrong today and I shouldn't have done that.</p>
+        
+        <div class="message">
+            "You are the best sister in the world. Please forgive your idiot brother just this once?"
+        </div>
+
+        <button class="btn" onclick="forgiveMe()">Forgive Me? 🙏</button>
+        
+        <div id="success" class="hidden-message">
+            Yay! Thank you for being so kind. I promise I won't do it again! 🍫✨
+        </div>
+    </div>
+
+    <script>
+        function forgiveMe() {
+            const success = document.getElementById('success');
+            const btn = document.querySelector('.btn');
+            
+            success.style.display = 'block';
+            btn.style.display = 'none';
+            
+            // Cute console message
+            console.log("Mission: Forgiveness Accomplished!");
+        }
+    </script>
+</body>
+</html>
